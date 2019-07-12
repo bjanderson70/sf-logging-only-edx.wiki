@@ -22,12 +22,13 @@ First, if you look to the right side you will see a number of pages that will wa
 
 Defining a set of common interfaces and custom metadata within the _CCC_ framework allows one to change/augment aspects at different levels/granularity.The best way to understand the value is with a concrete example.
 
-For example, if we look at a common concern, such as **Logging**, one can see the two values eluded to earlier. First, there is the logging interface, **ILogger**. This interface allows a myriad of logging behavior (sub-types). For example, Logging supports four different functionalities (sub-types):
+For example, if we look at a common concern, such as **Logging**, one can see the two values eluded to earlier. First, there is the logging interface, **ILogger**. This interface allows a myriad of logging behavior (sub-types). For example, Logging supports five different functionalities (sub-types):
 
 1. Logging to System.Debug (_**accc_ApexLogging**->accc_ILogger_)
 1. Logging to a custom object, Application_Log (_**accc_ApexObjectLogging** -> accc_ApexLogging_)
 1. Logging via Platform Events (_**accc_ApexPublishEventLogger**->accc_ApexLogging_)
 1. Turning off Logging (_**accc_ApexNoOpLogger**->accc_ApexLogging_)
+1. Logging to a Big object, (_**accc_ApexBigObjectLogging** -> accc_ApexObjectLogging_)
 
 ![logging](https://github.com/bjanderson70/sf-logging-only-edx/blob/master/imgs/logging.png)
 
