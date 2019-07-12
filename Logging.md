@@ -49,7 +49,7 @@ The granularity of information per LogLevel is a follows:
 1. None of the above : contains LogLevel, User-Messsage
 
 ## Behavior change
-As mentioned above there are four behaviors defined. User can defined new behaviors via inheritance. If there is a need to add new behavior, follow the other implementations such as **accc_ApexPublishEventLogger** or **accc_ApexObjectLogging**.
+As mentioned above there are five behaviors defined. User can defined new behaviors via inheritance. If there is a need to add new behavior, follow the other implementations such as **accc_ApexPublishEventLogger** or **accc_ApexObjectLogging**.
 
 ## Run-time change
 The run-time behavior is changed via configuration as defined on this page [Use of Custom Metadata Type](https://github.com/bjanderson70/sf-logging-only-edx/wiki/Custom-Metadata-Type). 
