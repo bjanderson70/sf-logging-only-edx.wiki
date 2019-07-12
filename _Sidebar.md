@@ -8,5 +8,5 @@
 * [Data Model Classes](https://github.com/bjanderson70/sf-logging-only-edx/wiki/Data-Model-Classes)
 * [Common](https://github.com/bjanderson70/sf-logging-only-edx/wiki/Common)
 * [Examples](https://github.com/bjanderson70/sf-logging-only-edx/wiki/Examples)
-* [Runtime](https://github.com/bjanderson70/sf-logging-only-edx/wiki/Runtime-(Simple-View)
+* [Runtime](https://github.com/bjanderson70/sf-logging-only-edx/wiki/Runtime-(Simple-View))
 ***
