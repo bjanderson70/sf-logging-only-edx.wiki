@@ -3,18 +3,19 @@
 The framework is meant to be flexible to your needs. However, the are many moving parts that include inheritance, configuration (custom-metadata), various behaviors, etc. This section is not about augmenting or enhancing; but rather, how to use it now.
 
 ## How to Log in code
-The most common ask will be logging. There are already **four** [loggers](https://github.com/bjanderson70/sf-logging-only-edx/wiki/Logging). Which logger you use is covered in section, **How to change**. The common ( and consistent) way to log information is shown below:
+The most common ask will be logging. There are already **five** [loggers](https://github.com/bjanderson70/sf-logging-only-edx/wiki/Logging). Which logger you use is covered in section, **How to change**. The common ( and consistent) way to log information is shown below:
 
 ```
 accc_ApexEnvironment.getRuntimeEnvironment().logger().write('Entered');
 // however, prefer to use (see **Suggestions** section below)
 accc_ApexEnvironment.getRuntimeEnvironment().logger().trace('Entered');
 ```
-> Note,_syntactic sugar_,  **accc_ApexEnvironment.getRuntimeEnvironment().logger().write(...)** == **accc_ApexUtilities.log(...)**.
+###
+**NOTE:** _syntactic sugar_,  **accc_ApexEnvironment.getRuntimeEnvironment().logger().write(...)** == **accc_ApexUtilities.log(...)**.
 
 The method,_write_, shown in the example above, uses the default LogLevel (**DEBUG**). The LogLevel defines the amount of additional information written out.  The write behaviour can vary based on it's underlying concrete class and which environment (test,debug,production). The important fact is ... **it does not change nor need to be commented out based on environment!!**
 
-The other methods are
+The other methods are:
 
 | Method | Comment | Example |
 | - | - | - |
@@ -28,6 +29,9 @@ The other methods are
 | write|  write the message; you have to set the specific LogLevel via _loglevel_; the default is **DEBUG** | accc_ApexEnvironment.getRuntimeEnvironment().logger().write('Finest detail');
 
 The logger is defined at run-time. You can control which logger you use and in which environment (_test_,_production_,_debug_)  via the custom metadata. 
+### 
+
+**NOTE:** The Log formatter (**accc_ApexLogFormatter**)  can be sub-classed as the methods to format output are virtual. Thus, change as needed in **YOUR** subclass of accc_ApexLogFormatter (not in _accc_ApexLogFormatter_ )
 
 ## Use of Trace
 If you browse through the code you will see me use **trace*. This allows you to see values; but only if _tracing_ is enabled. It is does not give you **ALL** data information (as found with _finest_) but provide a way to perform quick checks. Note, there is special consideration defined for _trace_ when used in the CCC Framework. Because logging a lot of information there is a flag __showCC__ that is normally turned off which shows CCC sentinels (traces CCC code *ONLY*). If you want to log the CCC information, set the check-box of __showCC__ (true).
@@ -51,7 +55,7 @@ This made-up example show several elements (logging, exception handling and cach
 * The ILogger is defined as accc_ApexObjectLogger; but in _debug_ it is accc_ApexLogger_
 * Tracing is disabled in production but enabled in _debug_
 * Caching is enabled in production but not in _debug_
-* Exception handling uses the same behaviour in production as in _debug_
+* Exception handling uses the same behavior in production as in _debug_
 
 Provided the code below :
 ```
